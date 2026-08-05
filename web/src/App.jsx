@@ -14,6 +14,7 @@ import Tutorials from "./pages/Tutorials";
 import Downloads from "./pages/Downloads";
 import Optimizer from "./pages/Optimizer";
 import Products from "./pages/Products";
+import PandaOS from "./pages/PandaOS";
 
 
 
@@ -56,6 +57,11 @@ function App() {
           <Route
           path="/productos"
           element={<Products />}
+          />
+
+          <Route
+          path="/pandaos"
+          element={<PandaOS />}
           />
 
 

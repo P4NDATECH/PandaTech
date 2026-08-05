@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { NavLink } from "react-router-dom";
 import { Menu, X, MessageCircle } from "lucide-react";
 
-const links = [["Inicio", "/"], ["Productos", "/productos"], ["JARVIS", "/jarvis"], ["Tutoriales", "/tutoriales"], ["Descargas", "/descargas"]];
+const links = [["Inicio", "/"], ["PandaOS", "/pandaos"], ["Productos", "/productos"], ["Tutoriales", "/tutoriales"], ["Descargas", "/descargas"]];
 export default function Navbar() {
   const [open, setOpen] = useState(false); const [scrolled, setScrolled] = useState(false);
   useEffect(() => { const fn = () => setScrolled(scrollY > 12); addEventListener("scroll", fn); return () => removeEventListener("scroll", fn); }, []);
