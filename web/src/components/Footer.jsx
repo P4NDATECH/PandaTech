@@ -1,7 +1,18 @@
-import { Code2, PlayCircle, MessageCircle, ArrowUpRight } from "lucide-react";
-
-const social = [["YouTube", "https://youtube.com/@panduchiz?si=ATxXaclmviy-RCNp", PlayCircle], ["GitHub", "https://github.com/P4NDATECH?tab=repositories", Code2], ["Discord", "https://discord.gg/k3tTM3Y7W", MessageCircle]];
+import { Link } from "react-router";
 
 export default function Footer() {
-  return <footer className="footer"><div className="footer-main"><div><div className="footer-brand"><img src="/logo.png" alt="" /><span>Panda<span>Tech</span>.</span></div><p>Software preciso para una vida digital más fluida.</p></div><div className="footer-social">{social.map(([name, url, Icon]) => <a href={url} target="_blank" rel="noreferrer" key={name}><Icon size={16} /> {name}<ArrowUpRight size={13} /></a>)}</div></div><div className="footer-bottom"><span>© 2026 PandaTech. Todos los derechos reservados.</span><span>España · Construido para avanzar</span></div></footer>;
+  return <footer className="footer">
+    <div className="footer-main">
+      <div>
+        <Link className="footer-brand" to="/"><img src="/logo.png" alt="PandaTech" /><span>PandaTech</span></Link>
+        <p>Diseño y desarrollo de sitios web, aplicaciones web y soluciones digitales personalizadas.</p>
+      </div>
+      <div className="footer-columns">
+        <div><b>Servicios</b><Link to="/servicios">Desarrollo web</Link><Link to="/servicios">Aplicaciones web</Link><Link to="/servicios">Soluciones personalizadas</Link></div>
+        <div><b>Empresa</b><Link to="/proyectos">Proyectos</Link><Link to="/empresa">Sobre PandaTech</Link><Link to="/faq">Preguntas frecuentes</Link></div>
+        <div><b>Contacto</b><Link to="/cotizar">Solicitar presupuesto</Link><Link to="/guia">Guía de soluciones</Link><Link to="/legal">Información legal</Link></div>
+      </div>
+    </div>
+    <div className="footer-bottom"><span>© 2026 PandaTech. Todos los derechos reservados.</span><Link to="/legal">Aviso legal · Privacidad · Cookies · Condiciones</Link></div>
+  </footer>;
 }

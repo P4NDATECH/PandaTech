@@ -1,116 +1,44 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-
-
+import { BrowserRouter, Routes, Route, useLocation } from "react-router";
+import { useEffect } from "react";
 import Background from "./components/Background";
-
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
-
-
 import Home from "./pages/Home";
-import Jarvis from "./pages/Jarvis";
+import Services from "./pages/Services";
+import Quote from "./pages/Quote";
+import News from "./pages/News";
+import Company from "./pages/Company";
+import Legal from "./pages/Legal";
+import Guide from "./pages/Guide";
 import Projects from "./pages/Projects";
-import Tutorials from "./pages/Tutorials";
-import Downloads from "./pages/Downloads";
-import Optimizer from "./pages/Optimizer";
-import Products from "./pages/Products";
-import PandaOS from "./pages/PandaOS";
+import FAQ from "./pages/FAQ";
 
-
-
-function App() {
-
-
-  return (
-
-
-    <BrowserRouter>
-
-
-      <Background />
-
-
-      <Navbar />
-
-
-
-      <main className="page">
-
-
-        <Routes>
-
-
-          <Route
-          path="/"
-          element={<Home />}
-          />
-
-
-
-          <Route
-          path="/jarvis"
-          element={<Jarvis />}
-          />
-
-
-
-          <Route
-          path="/productos"
-          element={<Products />}
-          />
-
-          <Route
-          path="/pandaos"
-          element={<PandaOS />}
-          />
-
-
-
-          <Route
-          path="/proyectos"
-          element={<Projects />}
-          />
-
-
-
-          <Route
-          path="/optimizer"
-          element={<Optimizer />}
-          />
-
-
-
-          <Route
-          path="/tutoriales"
-          element={<Tutorials />}
-          />
-
-
-
-          <Route
-          path="/descargas"
-          element={<Downloads />}
-          />
-
-
-
-        </Routes>
-
-
-      </main>
-
-
-
-      <Footer />
-
-
-    </BrowserRouter>
-
-
-  );
-
+function ScrollToTop() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  }, [pathname]);
+  return null;
 }
 
-
-
-export default App;
+export default function App() {
+  return <BrowserRouter>
+    <ScrollToTop />
+    <Background />
+    <Navbar />
+    <main className="page">
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/servicios" element={<Services />} />
+        <Route path="/guia" element={<Guide />} />
+        <Route path="/proyectos" element={<Projects />} />
+        <Route path="/faq" element={<FAQ />} />
+        <Route path="/cotizar" element={<Quote />} />
+        <Route path="/recursos" element={<News />} />
+        <Route path="/empresa" element={<Company />} />
+        <Route path="/legal" element={<Legal />} />
+      </Routes>
+    </main>
+    <Footer />
+  </BrowserRouter>;
+}

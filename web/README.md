@@ -1,16 +1,42 @@
-# React + Vite
+# PandaTech Studio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Sitio web corporativo de PandaTech para presentar servicios de diseño y desarrollo digital, orientar a clientes y recibir solicitudes privadas de presupuesto.
 
-Currently, two official plugins are available:
+## Desarrollo
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```bash
+cd web
+npm install
+npm run dev
+```
 
-## React Compiler
+## Producción
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+npm run build
+npm run preview
+```
 
-## Expanding the ESLint configuration
+## Correo de presupuestos
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+El formulario de `/cotizar` está preparado para Vercel Functions y Resend. No se incluye ninguna clave en el repositorio.
+
+Configura estas variables de entorno en Vercel:
+
+- `RESEND_API_KEY`
+- `PANDATECH_TO_EMAIL`
+- `PANDATECH_FROM_EMAIL`
+- `PANDATECH_FROM_NAME` (opcional, por defecto `PandaTech`)
+
+`PANDATECH_FROM_EMAIL` debe pertenecer a un dominio autorizado por el proveedor de correo. El mensaje recibido permite responder directamente al correo del cliente mediante `Reply-To`.
+
+## Seguridad
+
+Antes de cada despliegue se recomienda ejecutar:
+
+```bash
+npm audit
+npm run build
+```
+
+No se deben incluir archivos `.env` ni claves privadas en el repositorio.

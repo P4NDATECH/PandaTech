@@ -1,5 +1,4 @@
-/* Official PandaOS logo sizing */
+/* PandaTech brand sizing */
 .brand img{width:34px;height:34px;filter:drop-shadow(0 2px 6px #8b5cf655)}
 .footer-brand{display:flex;align-items:center;gap:9px}.footer-brand>img{width:36px;height:36px;object-fit:contain;filter:drop-shadow(0 2px 7px #8b5cf655)}.footer-brand>span{font:inherit}.footer-brand>span>span{color:#a78bfa}
-.os-title img{width:52px;height:52px}.os-visual>img{width:270px}.os-orb img{width:165px}
-@media(max-width:800px){.brand img{width:31px;height:31px}.footer-brand>img{width:32px;height:32px}.os-title img{width:45px;height:45px}.os-visual>img{width:205px}.os-orb img{width:125px}}
+@media(max-width:800px){.brand img{width:31px;height:31px}.footer-brand>img{width:32px;height:32px}}
