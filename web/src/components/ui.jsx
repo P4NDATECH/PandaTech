@@ -1,9 +1,26 @@
-import { motion, useReducedMotion } from "framer-motion";
+import { useEffect, useRef } from "react";
 import { ArrowUpRight } from "lucide-react";
 
 export function Reveal({ children, className = "", delay = 0 }) {
-  const reduceMotion = useReducedMotion();
-  return <motion.div className={className} initial={{ opacity: 0, y: reduceMotion ? 0 : 16, filter: reduceMotion ? "none" : "blur(6px)" }} whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }} viewport={{ once: true, amount: 0.18 }} transition={{ duration: reduceMotion ? 0 : .58, delay, ease: [0.22, 1, 0.36, 1] }}>{children}</motion.div>;
+  const ref = useRef(null);
+  useEffect(() => {
+    const node = ref.current;
+    if (!node) return;
+    node.style.setProperty("--reveal-delay", `${delay}s`);
+    const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) {
+      node.classList.add("reveal-visible");
+      return;
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      node.classList.add("reveal-visible");
+      observer.disconnect();
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.05 });
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [delay]);
+  return <div ref={ref} className={`reveal ${className}`}>{children}</div>;
 }
 
 export function Eyebrow({ children }) { return <span className="eyebrow"><i />{children}</span>; }
@@ -13,6 +30,5 @@ export function SectionHeading({ eyebrow, title, copy, align = "center" }) {
 }
 
 export function Action({ children, secondary = false, className = "", ...props }) {
-  const reduceMotion = useReducedMotion();
-  return <motion.button whileHover={reduceMotion ? undefined : { y: -1 }} whileTap={{ scale: .98 }} className={`action ${secondary ? "secondary" : ""} ${className}`} {...props}>{children}{!secondary && <ArrowUpRight size={16} aria-hidden="true" />}</motion.button>;
+  return <button className={`action ${secondary ? "secondary" : ""} ${className}`} {...props}>{children}{!secondary && <ArrowUpRight size={16} aria-hidden="true" />}</button>;
 }

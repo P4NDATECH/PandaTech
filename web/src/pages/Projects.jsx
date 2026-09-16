@@ -1,39 +1,62 @@
 import { useState } from "react";
-import { ArrowRight, ChevronDown, CheckCircle2 } from "lucide-react";
+import { ArrowUpRight, ChevronDown, CheckCircle2, ExternalLink } from "lucide-react";
 import { Link } from "react-router";
 import PageTransition from "../components/PageTransition";
 import { Eyebrow, Reveal, SectionHeading } from "../components/ui";
 import { projects } from "../data/catalog";
 
+const previewThemes = {
+  trimater: ["TRIMATER", "Información · Galería · Recursos", "institutional"],
+  aulacontrol: ["AulaControl", "Grupos · Asistencia · Estudiantes", "education"],
+  "pandatech-studio": ["PandaTech", "Web Studio · Proyectos · Soluciones", "studio"],
+  "nexo-office": ["NexoOffice", "Clientes · Proyectos · Seguimiento", "office"],
+};
+
+function ProjectPreview({ project }) {
+  const [label, nav, theme] = previewThemes[project.id] || [project.name, project.type, "studio"];
+  return (
+    <div className={`project-browser project-browser-${theme}`}>
+      <div className="project-browser-bar"><span/><span/><span/><small>{project.id}.pandatech</small><ExternalLink size={13}/></div>
+      <div className="project-browser-content">
+        <div className="project-mini-nav"><b>{label}</b><i>{nav}</i></div>
+        <div className="project-preview-copy"><span>01 / EXPERIENCIA DIGITAL</span><strong>{label}<em>{theme === "education" ? " para simplificar." : " con intención."}</em></strong><p>Diseño limpio, navegación clara y una experiencia pensada para cada pantalla.</p><div className="project-preview-lines"><i/><i/><i/></div></div>
+        <div className="project-preview-orbit"/>
+      </div>
+    </div>
+  );
+}
+
 export default function Projects() {
   const [open, setOpen] = useState(null);
   return <PageTransition>
-    <section className="page-hero">
-      <Reveal><Eyebrow>Trabajo seleccionado</Eyebrow><h1>Proyectos construidos con <em>un propósito.</em></h1><p>Una selección de proyectos reales y un escenario conceptual que muestran cómo abordamos diferentes necesidades digitales.</p></Reveal>
+    <section className="page-hero projects-hero">
+      <Reveal><Eyebrow>PandaTech Web Studio</Eyebrow><h1>Webs que convierten una idea en una <em>experiencia.</em></h1><p>Una selección de proyectos reales y conceptuales que muestran cómo diseñamos, desarrollamos y damos forma a productos digitales.</p><div className="projects-hero-meta"><span>04 proyectos</span><span>Diseño · Desarrollo · Producto</span></div></Reveal>
     </section>
-    <section className="home-section projects-intro">
-      <SectionHeading eyebrow="Casos de estudio" title="Primero entendemos el problema. Después construimos la solución." copy="No presentamos métricas que no podamos demostrar. En cada caso explicamos qué se buscaba resolver y qué tipo de solución se planteó." />
-      <div className="case-grid project-cases">
+
+    <section className="projects-showcase">
+      <SectionHeading eyebrow="Proyectos seleccionados" title="Cada proyecto tiene su propia forma de existir." copy="No usamos una fórmula única. Adaptamos la arquitectura, la interfaz y la tecnología al objetivo de cada proyecto." />
+      <div className="project-showcase-list">
         {projects.map((project, i) => {
           const expanded = open === project.id;
-          return <Reveal key={project.id} delay={i * .06}>
-            <article className={`case-card ${expanded ? "is-open" : ""}`}>
-              <div className="case-card-top"><span className="case-number">0{i + 1}</span><span className="case-status">{project.status}</span></div>
-              <span className="case-type">{project.type}</span>
-              <h2>{project.name}</h2>
-              <p>{project.copy}</p>
-              <button className="case-toggle" onClick={() => setOpen(expanded ? null : project.id)} aria-expanded={expanded}>
-                {expanded ? "Ocultar caso" : "Ver qué necesitaban"}<ChevronDown className={expanded ? "rotated" : ""} size={17} />
-              </button>
-              {expanded && <div className="case-details">
-                <div><span>Necesidades</span><ul>{project.needs.map(item => <li key={item}><CheckCircle2 size={15} />{item}</li>)}</ul></div>
-                <div><span>Solución planteada</span><p>{project.solution}</p></div>
-              </div>}
+          return <Reveal key={project.id} delay={i * .08}>
+            <article className={`project-showcase-card ${expanded ? "is-open" : ""}`}>
+              <ProjectPreview project={project} />
+              <div className="project-showcase-info">
+                <div className="project-card-heading"><div><span className="case-number">0{i + 1}</span><span className="case-type">{project.type}</span></div><span className="case-status">{project.status}</span></div>
+                <h2>{project.name}</h2>
+                <p>{project.copy}</p>
+                <div className="project-card-actions"><button className="case-toggle" onClick={() => setOpen(expanded ? null : project.id)} aria-expanded={expanded}>{expanded ? "Ocultar detalles" : "Ver detalles"}<ChevronDown className={expanded ? "rotated" : ""} size={16}/></button><span className="project-index">{String(i + 1).padStart(2, "0")} / {String(projects.length).padStart(2, "0")}</span></div>
+                {expanded && <div className="case-details">
+                  <div><span>Necesidades</span><ul>{project.needs.map(item => <li key={item}><CheckCircle2 size={15}/>{item}</li>)}</ul></div>
+                  <div><span>Solución planteada</span><p>{project.solution}</p></div>
+                </div>}
+              </div>
             </article>
           </Reveal>;
         })}
       </div>
     </section>
-    <section className="project-cta"><Reveal><Eyebrow>Tu proyecto puede ser el siguiente</Eyebrow><h2>Cuéntanos qué necesitas <em>resolver.</em></h2><p>Analizamos el objetivo, definimos el alcance y proponemos la solución adecuada antes de comenzar.</p><Link className="action" to="/cotizar">Solicitar presupuesto <ArrowRight size={16} /></Link></Reveal></section>
+
+    <section className="project-cta project-cta-premium"><Reveal><div className="project-cta-mark"><ArrowUpRight size={20}/></div><Eyebrow>Tu proyecto puede ser el siguiente</Eyebrow><h2>Hagamos algo que <em>merezca ser visto.</em></h2><p>Cuéntanos qué quieres construir y definimos contigo la mejor forma de llevarlo a la web.</p><Link className="action" to="/cotizar">Hablar del proyecto <ArrowUpRight size={16}/></Link></Reveal></section>
   </PageTransition>;
 }
