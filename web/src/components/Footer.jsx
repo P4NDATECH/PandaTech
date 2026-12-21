@@ -1,10 +1,11 @@
+import CookiePreferences from "./CookiePreferences";
 import { Link } from "react-router";
 
 export default function Footer() {
   return <footer className="footer">
     <div className="footer-main">
       <div>
-        <Link className="footer-brand" to="/"><img src="/logo.png" alt="PandaTech" /><span>PandaTech</span></Link>
+        <Link className="footer-brand" to="/"><img src="/logo-96.png" width="36" height="36" alt="" /><span>PandaTech</span></Link>
         <p>Diseño y desarrollo de sitios web, aplicaciones web y soluciones digitales personalizadas.</p>
       </div>
       <div className="footer-columns">
@@ -14,5 +15,6 @@ export default function Footer() {
       </div>
     </div>
     <div className="footer-bottom"><span>© 2026 PandaTech. Todos los derechos reservados.</span><Link to="/legal">Aviso legal · Privacidad · Cookies · Condiciones</Link></div>
+    <CookiePreferences />
   </footer>;
 }

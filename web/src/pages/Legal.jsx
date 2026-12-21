@@ -11,14 +11,16 @@ const sections = [
     ]
   },
   {
+    id: "privacidad",
     title: "Privacidad",
     body: [
       "Los formularios de PandaTech están destinados exclusivamente a recibir solicitudes de información y presupuestos. Los datos facilitados se utilizarán para responder a la solicitud y, cuando corresponda, preparar una propuesta comercial.",
-      "No se venden ni se ceden los datos personales para fines publicitarios. Los datos se conservarán durante el tiempo necesario para gestionar la solicitud y cumplir las obligaciones legales aplicables.",
-      "La información sobre el responsable del tratamiento, datos de contacto y procedimiento para ejercer derechos deberá completarse con los datos jurídicos definitivos del titular antes de la puesta en producción comercial."
+      "El envío de solicitudes utiliza el proveedor de correo Resend cuando está configurado. El titular deberá confirmar los proveedores, las garantías de transferencia y los plazos de conservación aplicables antes de la publicación comercial.",
+      "Puedes solicitar acceso, rectificación, supresión, limitación, oposición o portabilidad cuando proceda. El titular debe publicar un canal de contacto para ejercer estos derechos y explicar cómo tramitar las solicitudes. También podrás acudir a la autoridad de control competente. El canal y los datos del responsable están pendientes de completar antes de la publicación comercial."
     ]
   },
   {
+    id: "cookies",
     title: "Cookies",
     body: [
       "La versión actual del sitio está diseñada para funcionar sin depender de cookies publicitarias ni de herramientas de seguimiento de terceros.",
@@ -26,11 +28,20 @@ const sections = [
     ]
   },
   {
+    id: "condiciones",
     title: "Condiciones de servicio",
     body: [
       "Los servicios se presupuestan según el alcance acordado con cada cliente. Los precios publicados son puntos de partida y no constituyen una aceptación automática de un encargo.",
       "Antes de comenzar un proyecto se definirán por escrito el alcance, entregables, calendario estimado, precio, forma de pago, responsabilidades sobre contenidos y cualquier servicio de terceros necesario.",
       "Los cambios de alcance solicitados después de la aprobación del proyecto podrán requerir una revisión de calendario y presupuesto."
+    ]
+  }
+  ,{
+    id: "cancelaciones",
+    title: "Cancelaciones y reembolsos",
+    body: [
+      "Las condiciones de cancelación, los hitos de pago y los posibles reembolsos deben acordarse por escrito antes de contratar, respetando los derechos legales aplicables.",
+      "Pendiente de definir por el titular. Si se contrata con consumidores, deberán revisarse también las obligaciones de información y el derecho de desistimiento cuando corresponda."
     ]
   }
 ];
@@ -39,8 +50,14 @@ export default function Legal() {
   return <PageTransition>
     <section className="page-hero compact"><Reveal><Eyebrow>Información legal</Eyebrow><h1>Transparencia y <em>confianza.</em></h1><p>Información sobre el funcionamiento del sitio, privacidad, cookies y contratación de servicios.</p></Reveal></section>
     <section className="legal-grid">
-      {sections.map((section, i) => <Reveal key={section.title} delay={i * .06}><article><Eyebrow>{section.title}</Eyebrow>{section.body.map((paragraph, index) => <p key={index}>{paragraph}</p>)}</article></Reveal>)}
+      {sections.map((section, i) => <Reveal key={section.title} delay={i * .06}><article id={section.id || "aviso-legal"}><Eyebrow>{section.title}</Eyebrow>{section.body.map((paragraph, index) => <p key={index}>{paragraph}</p>)}</article></Reveal>)}
     </section>
-    <section className="home-section legal-note"><SectionHeading eyebrow="Antes de la publicación comercial" title="Información jurídica pendiente de identificación." copy="La redacción de estas políticas no sustituye la identificación legal del titular. Para publicar el sitio como canal comercial definitivo habrá que añadir los datos jurídicos reales del responsable y adaptar las cláusulas a la actividad y servicios contratados." /></section>
+    <section className="home-section legal-note"><SectionHeading eyebrow="Antes de la publicación comercial" title="Información jurídica pendiente de identificación." copy="La redacción de estas políticas no sustituye la identificación legal del titular. Para publicar el sitio como canal comercial definitivo habrá que añadir los datos jurídicos reales del responsable y adaptar las cláusulas a la actividad y servicios contratados." /><ul className="legal-pending">
+      <li>Nombre o razón social, NIF, domicilio y datos registrales si proceden.</li>
+      <li>Contacto del responsable y canal para ejercer derechos y solicitar la eliminación de datos.</li>
+      <li>Plazos de conservación, proveedores y transferencias internacionales aplicables.</li>
+      <li>Condiciones de contratación, impuestos, cancelación y reembolsos.</li>
+      <li>Confirmación de licencias de logotipo, imágenes y demás recursos.</li>
+    </ul></section>
   </PageTransition>;
 }

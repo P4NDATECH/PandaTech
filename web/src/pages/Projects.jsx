@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowUpRight, ChevronDown, CheckCircle2, ExternalLink } from "lucide-react";
+import { ArrowUpRight, ChevronDown, CheckCircle2 } from "lucide-react";
 import { Link } from "react-router";
 import PageTransition from "../components/PageTransition";
 import { Eyebrow, Reveal, SectionHeading } from "../components/ui";
@@ -16,7 +16,7 @@ function ProjectPreview({ project }) {
   const [label, nav, theme] = previewThemes[project.id] || [project.name, project.type, "studio"];
   return (
     <div className={`project-browser project-browser-${theme}`}>
-      <div className="project-browser-bar"><span/><span/><span/><small>{project.id}.pandatech</small><ExternalLink size={13}/></div>
+      <div className="project-browser-bar"><span/><span/><span/><small>Vista ilustrativa</small></div>
       <div className="project-browser-content">
         <div className="project-mini-nav"><b>{label}</b><i>{nav}</i></div>
         <div className="project-preview-copy"><span>01 / EXPERIENCIA DIGITAL</span><strong>{label}<em>{theme === "education" ? " para simplificar." : " con intención."}</em></strong><p>Diseño limpio, navegación clara y una experiencia pensada para cada pantalla.</p><div className="project-preview-lines"><i/><i/><i/></div></div>

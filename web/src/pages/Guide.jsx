@@ -1,3 +1,4 @@
+import { plans as catalogPlans } from "../data/catalog";
 import { useMemo, useState } from "react";
 import { ArrowRight, Check, ChevronRight, CircleHelp, Code2, Database, Globe2, Layers3, ShoppingCart, Workflow, Users, CalendarDays, PlugZap } from "lucide-react";
 import { Link } from "react-router";
@@ -47,6 +48,11 @@ function recommend(selected) {
   return { solution: "Página web profesional", plan: "starter", reason: "Tu necesidad principal es presentar tu actividad de forma clara, profesional y preparada para evolucionar." };
 }
 
+const planPriceLabel = id => {
+  const plan = catalogPlans.find(item => item.id === id);
+  return plan ? `${plan.name} · ${plan.from ? "desde " : ""}${plan.eur.toLocaleString("es-ES")} €` : "A medida";
+};
+
 export default function Guide() {
   const [selected, setSelected] = useState([]);
   const recommendation = useMemo(() => recommend(selected), [selected]);
@@ -64,7 +70,7 @@ export default function Guide() {
     </div></section>
 
     <section className="guide-diagnostic"><SectionHeading eyebrow="Diagnóstico PandaTech" title="Define las necesidades de tu proyecto." copy="JARVIS utiliza un motor de recomendación basado en reglas para cruzar tus necesidades y sugerir una solución coherente. No se envían tus respuestas a un servicio de inteligencia artificial externo."/><div className="diagnostic-grid"><div className="need-list">{needs.map(({id,icon:Icon,title,copy})=>{const active=selected.includes(id);return <button key={id} className={`need-option ${active?"selected":""}`} onClick={()=>toggle(id)} aria-pressed={active}><span className="need-number">{String(id).padStart(2,"0")}</span><span className="need-icon"><Icon/></span><span className="need-copy"><b>{title}</b><small>{copy}</small></span><span className="need-check">{active?<Check/>:<ChevronRight/>}</span></button>})}</div>
-      <aside className={`jarvis-recommendation ${recommendation?"has-result":""}`}><div className="jarvis-header"><div className="jarvis-mark">J</div><div><Eyebrow>JARVIS · Motor de recomendación</Eyebrow><h3>{recommendation?"JARVIS te recomienda":"Tu recomendación aparecerá aquí"}</h3></div></div>{recommendation?<><div className="recommendation-main"><span>Solución recomendada</span><strong>{recommendation.solution}</strong><p>{recommendation.reason}</p></div><div className="recommendation-plan"><span>Punto de partida</span><b>{recommendation.plan === "starter" ? "Starter · 499 €" : recommendation.plan === "business" ? "Business · 899 €" : "Custom · desde 1.499 €"}</b></div><Link className="action" to={`/cotizar?plan=${recommendation.plan}`}>Hablar sobre esta solución <ArrowRight size={16}/></Link></>:<div className="recommendation-empty"><CircleHelp/><p>Selecciona una o varias necesidades. El sistema analizará la combinación, no solo una respuesta aislada.</p></div>}</aside></div></section>
+      <aside className={`jarvis-recommendation ${recommendation?"has-result":""}`}><div className="jarvis-header"><div className="jarvis-mark">J</div><div><Eyebrow>JARVIS · Motor de recomendación</Eyebrow><h3>{recommendation?"JARVIS te recomienda":"Tu recomendación aparecerá aquí"}</h3></div></div>{recommendation?<><div className="recommendation-main"><span>Solución recomendada</span><strong>{recommendation.solution}</strong><p>{recommendation.reason}</p></div><div className="recommendation-plan"><span>Punto de partida</span><b>{planPriceLabel(recommendation.plan)}</b></div><Link className="action" to={`/cotizar?plan=${recommendation.plan}`}>Hablar sobre esta solución <ArrowRight size={16}/></Link></>:<div className="recommendation-empty"><CircleHelp/><p>Selecciona una o varias necesidades. El sistema analizará la combinación, no solo una respuesta aislada.</p></div>}</aside></div></section>
 
     <section className="guide-cta"><Reveal><Eyebrow>¿Sigues sin tenerlo claro?</Eyebrow><h2>No necesitas conocimientos técnicos.</h2><p>Explícanos qué quieres conseguir con tus propias palabras. Nosotros nos encargamos de convertirlo en una solución.</p><Link to="/cotizar" className="action">Describir mi proyecto <ArrowRight/></Link></Reveal></section>
   </PageTransition>;

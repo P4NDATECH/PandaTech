@@ -1,23 +1,54 @@
 import { useState } from "react";
-import { Check, ChevronDown, X } from "lucide-react";
-import { plans } from "../data/catalog";
+import { AnimatePresence, LazyMotion, domAnimation, m, useReducedMotion } from "framer-motion";
+import { Link } from "react-router";
+import { Check, ChevronDown } from "lucide-react";
 
-const currencies = { EUR: { label: "EUR", symbol: "€", rate: 1 }, USD: { label: "USD", symbol: "$", rate: 1.08 }, MXN: { label: "MXN", symbol: "$", rate: 20.1 } };
+const currencies = {
+  EUR: { rate: 1, symbol: "€", suffix: "" },
+  USD: { rate: 1.08, symbol: "$", suffix: " USD" },
+  MXN: { rate: 20.1, symbol: "$", suffix: " MXN" },
+};
+
 export default function PricingPlan({ plan, featured = false }) {
   const [expanded, setExpanded] = useState(false);
   const [currency, setCurrency] = useState("EUR");
-  const money = currencies[currency];
-  const value = Math.round(plan.eur * money.rate);
+  const reduceMotion = useReducedMotion();
+  const format = currencies[currency];
+  const value = Math.round(plan.eur * format.rate);
+  const formattedValue = value.toLocaleString("es-ES");
+  const accessiblePrice = (plan.from ? "Desde " : "") + (currency === "EUR" ? formattedValue + " €" : format.symbol + formattedValue + format.suffix);
   return <article className={`pricing-plan ${featured ? "featured" : ""} ${expanded ? "expanded" : ""}`}>
-    <button className="pricing-summary" onClick={() => setExpanded(v => !v)} aria-expanded={expanded}>
-      <span className="pricing-eyebrow">{plan.eyebrow}</span><h3>{plan.name}</h3><p>{plan.audience}</p><div className="pricing-bottom"><strong>Desde {money.symbol}{value.toLocaleString("es-ES")}</strong><span>{expanded ? <X /> : <ChevronDown />} {expanded ? "Cerrar" : "Ver detalles"}</span></div>
-    </button>
-    {expanded && <div className="pricing-details">
-      <p className="pricing-description">{plan.description}</p>
-      <div className="currency-picker"><span>Mostrar precio en</span><div>{Object.keys(currencies).map(key => <button key={key} className={currency === key ? "selected" : ""} onClick={() => setCurrency(key)}>{key}</button>)}</div></div>
-      <div className="price-large"><span>Desde</span><strong>{money.symbol}{value.toLocaleString("es-ES")}</strong><small>{currency === "EUR" ? "Precio base" : "Conversión orientativa"}</small></div>
-      <ul>{plan.features.map(item => <li key={item}><Check />{item}</li>)}</ul><p className="pricing-note">{plan.delivery} Los precios en USD y MXN son orientativos.</p>
-      <a className="action" href={`/cotizar?plan=${plan.id}`}>Solicitar presupuesto</a>
-    </div>}
+    <div className="pricing-summary">
+      <span className="pricing-eyebrow">{plan.eyebrow}</span><h3>{plan.name}</h3><p>{plan.audience}</p>
+      <div className="pricing-bottom">
+        <strong className="price-readout" role="status" aria-label={accessiblePrice}>
+          {plan.from && <span className="price-prefix" aria-hidden="true">Desde</span>}
+          <span className="price-value" aria-hidden="true">
+            <LazyMotion features={domAnimation}><AnimatePresence mode="popLayout" initial={false}>
+              <m.span className="price-number" key={`number-${currency}`}
+                initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -7 }}
+                transition={{ duration: reduceMotion ? 0 : .18, ease: [.22, .8, .25, 1] }}
+              >{currency === "EUR" ? formattedValue : format.symbol + formattedValue}</m.span>
+              <m.span className={"price-currency" + (currency === "EUR" ? "" : " price-code")} key={`currency-${currency}`}
+                initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 7 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
+                transition={{ duration: reduceMotion ? 0 : .16, ease: "easeOut" }}
+              >{currency === "EUR" ? "€" : currency}</m.span>
+            </AnimatePresence></LazyMotion>
+          </span>
+        </strong>
+      </div>
+    </div>
+    <ul className="plan-features">{plan.features.map(item => <li key={item}><Check size={16} aria-hidden="true"/>{item}</li>)}</ul>
+    <div className="pricing-details">
+      <div className="currency-picker"><span>Mostrar precio en</span><div>{Object.keys(currencies).map(key => <button type="button" key={key} aria-pressed={currency === key} className={currency === key ? "selected" : ""} onClick={() => setCurrency(key)}>{key}</button>)}</div></div>
+      <p className="pricing-note">{currency !== "EUR" ? "Conversión orientativa. Precio base en EUR. " : ""}El presupuesto detallará cualquier coste externo antes de contratar.</p>
+      <button type="button" className="plan-toggle" aria-expanded={expanded} aria-controls={`details-${plan.id}`} onClick={() => setExpanded(!expanded)}> {expanded ? "Cerrar detalles" : "Detalles del alcance"} <ChevronDown size={16}/></button>
+      <div id={`details-${plan.id}`} hidden={!expanded}><p>{plan.description} {plan.delivery}</p></div>
+      <Link className="action" to={`/cotizar?plan=${plan.id}`}>Solicitar presupuesto</Link>
+    </div>
   </article>;
 }

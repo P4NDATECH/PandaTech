@@ -28,6 +28,7 @@ export default async function handler(req, res) {
     timeline,
     message,
     website,
+    consent,
   } = req.body || {};
 
   // Honeypot anti-spam
@@ -35,7 +36,10 @@ export default async function handler(req, res) {
     return json(res, 200, { ok: true });
   }
 
-  if (!name || !email || !projectType || !message) {
+  if (![name, email, projectType, message].every(v => typeof v === "string" && v.trim()) ||
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254 ||
+      name.length > 160 || projectType.length > 100 || consent !== true ||
+      [company, plan, budget, timeline].some(v => v != null && (typeof v !== "string" || v.length > 300))) {
     return json(res, 400, {
       message: "Completa los campos obligatorios.",
     });
@@ -59,7 +63,7 @@ export default async function handler(req, res) {
     });
   }
 
-  const subject = `Nueva solicitud de presupuesto · ${projectType}`;
+  const subject = `Nueva solicitud de presupuesto · ${projectType.replace(/[\r\n]/g, " ")}`;
 
   const safe = {
     name,
@@ -115,7 +119,9 @@ export default async function handler(req, res) {
 
   // 1. Notificación interna para PandaTech
   // Al responder desde tu correo, Reply-To dirige directamente al cliente.
-  const response = await fetch("https://api.resend.com/emails", {
+  let response;
+  try {
+  response = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: {
       Authorization: `Bearer ${apiKey}`,
@@ -129,6 +135,10 @@ export default async function handler(req, res) {
       html,
     }),
   });
+
+  } catch {
+    return json(res, 502, { message: "No ha sido posible conectar con el servicio de correo." });
+  }
 
   if (!response.ok) {
     return json(res, 502, {
@@ -184,6 +194,7 @@ export default async function handler(req, res) {
   </body>
 </html>`;
 
+  try {
   await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: {
@@ -199,5 +210,8 @@ export default async function handler(req, res) {
     }),
   });
 
+  } catch {
+    // La solicitud interna ya fue entregada. Evitar duplicados al reintentar.
+  }
   return json(res, 200, { ok: true });
 }

@@ -1,11 +1,13 @@
+import { plans } from "../data/catalog";
 import { ChevronDown } from "lucide-react";
 import PageTransition from "../components/PageTransition";
 import { Eyebrow, Reveal, SectionHeading } from "../components/ui";
 
+const priceText = plans.map(plan => `${plan.name} ${plan.from ? "parte desde " : "cuesta "}${plan.eur.toLocaleString("es-ES")} €`).join(", ").replace(/, ([^,]*)$/, " y $1");
 const faqs = [
   ["¿Qué diferencia hay entre una página web y una aplicación web?", "Una página web presenta información y facilita acciones como contactar, consultar servicios o navegar por contenidos. Una aplicación web permite además que los usuarios trabajen con cuentas, datos, procesos y funcionalidades desde el navegador."],
-  ["¿Cuál es el precio de una web?", "Nuestros proyectos parten de 499 € en Starter, 899 € en Business y 1.499 € en Custom. Son precios de partida: el presupuesto final depende del alcance, contenido, funcionalidades e integraciones."],
-  ["¿Los precios incluyen dominio y alojamiento?", "Starter contempla la configuración inicial del dominio. Los costes de dominio, alojamiento y servicios de terceros se revisan según el proyecto y se especifican en la propuesta antes de comenzar."],
+  ["¿Cuál es el precio de una web?", `${priceText}. El presupuesto final depende del alcance, contenido, funcionalidades e integraciones.`],
+  ["¿Los precios incluyen dominio y alojamiento?", "Los costes de dominio, alojamiento y servicios de terceros se revisan según el proyecto y se especifican en la propuesta antes de comenzar."],
   ["¿Tengo que saber programación para trabajar con PandaTech?", "No. El objetivo de la fase inicial es precisamente convertir tus objetivos y necesidades en una definición técnica que puedas entender y aprobar."],
   ["¿Puedo solicitar solo una parte del proyecto?", "Sí. Podemos estudiar proyectos de diseño, desarrollo, integración o evolución siempre que el alcance sea claro y técnicamente viable."],
   ["¿Cuánto tarda un proyecto?", "El plazo depende del alcance. Una web corporativa puede resolverse en unas semanas, mientras que una aplicación o sistema personalizado requiere planificación, desarrollo y pruebas adicionales. El calendario estimado se acuerda antes de comenzar."],
