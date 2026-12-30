@@ -3,10 +3,11 @@ import { AnimatePresence, LazyMotion, domAnimation, m, useReducedMotion } from "
 import { Link } from "react-router";
 import { Check, ChevronDown } from "lucide-react";
 
+// Referencia del BCE del 30/12/2026.
 const currencies = {
   EUR: { rate: 1, symbol: "€", suffix: "" },
-  USD: { rate: 1.08, symbol: "$", suffix: " USD" },
-  MXN: { rate: 20.1, symbol: "$", suffix: " MXN" },
+  USD: { rate: 1.06, symbol: "$", suffix: " USD" },
+  MXN: { rate: 21.12, symbol: "$", suffix: " MXN" },
 };
 
 export default function PricingPlan({ plan, featured = false }) {

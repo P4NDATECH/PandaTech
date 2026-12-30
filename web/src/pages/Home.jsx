@@ -1,6 +1,7 @@
 import { ArrowRight, Globe2, Layers3, ShieldCheck, Sparkles, Zap } from "lucide-react";
+import { Fragment } from "react";
 import { Link } from "react-router";
-import PandaMark from "../components/PandaMark";
+import HeroPanda from "../components/HeroPanda";
 import PageTransition from "../components/PageTransition";
 import { Eyebrow, Reveal, SectionHeading } from "../components/ui";
 import PricingPlan from "../components/PricingPlan";
@@ -13,18 +14,22 @@ const pillars = [
   [ShieldCheck, "Tecnología con criterio", "Elegimos herramientas por lo que aportan al proyecto y mantenemos el código bajo revisión."],
 ];
 
+function Words({ children, from }) {
+  return children.split(" ").map((word, index) => <Fragment key={word}>{index > 0 && " "}<span className="word" style={{ "--i": from + index }}><span>{word}</span></span></Fragment>);
+}
+
 export default function Home() {
   return <PageTransition className="home">
     <section className="hero">
       <div className="hero-copy">
-        <h1>Webs claras. <em>Carácter de panda.</em></h1>
+        <h1><Words from={0}>Webs claras.</Words> <em><Words from={2}>Carácter de panda.</Words></em></h1>
         <p>Diseñamos y desarrollamos sitios web y productos digitales con una identidad clara, tecnología bien pensada y una experiencia hecha para cada proyecto.</p>
         <div className="hero-actions">
           <Link className="action" to="/cotizar">Solicitar presupuesto <ArrowRight size={17}/></Link>
           <Link className="text-link" to="/servicios">Explorar servicios <ArrowRight size={17}/></Link>
         </div>
       </div>
-      <div className="hero-panda"><PandaMark size={560}/></div>
+      <HeroPanda/>
     </section>
 
     <section className="home-section home-pricing-preview">

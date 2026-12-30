@@ -27,7 +27,7 @@ export default function Turnstile({ siteKey, onToken }) {
     loadTurnstile().then(turnstile => {
       if (!active) return;
       widget = turnstile.render(ref.current, {
-        sitekey: siteKey, language: "es", theme: "light", size: "flexible",
+        sitekey: siteKey, language: "es", theme: getComputedStyle(document.documentElement).colorScheme === "dark" ? "dark" : "light", size: "flexible",
         callback: token => { setFailed(false); onToken(token); },
         "expired-callback": () => onToken(""),
         "error-callback": () => { onToken(""); setFailed(true); return true; },

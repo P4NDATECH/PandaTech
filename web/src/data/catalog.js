@@ -1,20 +1,20 @@
 export const plans = [
   {
-    id: "starter", name: "Starter", eyebrow: "Presencia profesional", eur: 199,
+    id: "starter", name: "Starter", eyebrow: "Presencia profesional", eur: 349,
     audience: "Para pequeños negocios y profesionales.",
     description: "Una landing page profesional para presentar tu actividad.",
     features: ["Landing page profesional", "Diseño responsive", "Formulario de contacto", "SEO básico", "Diseño personalizado dentro del alcance del paquete"],
     delivery: "El alcance se confirma en el presupuesto.",
   },
   {
-    id: "business", name: "Business", eyebrow: "Presencia multipágina", eur: 399,
+    id: "business", name: "Business", eyebrow: "Presencia multipágina", eur: 749,
     audience: "Para empresas que necesitan una presencia digital más completa.",
     description: "Una web multipágina adaptada a tu empresa.",
     features: ["Web multipágina", "Diseño personalizado", "Animaciones e interacciones", "SEO básico", "Formularios", "Adaptación móvil"],
     delivery: "El alcance se confirma en el presupuesto.",
   },
   {
-    id: "custom", name: "Premium", eyebrow: "Desarrollo a medida", eur: 699, from: true,
+    id: "custom", name: "Premium", eyebrow: "Desarrollo a medida", eur: 1490, from: true,
     audience: "Para proyectos personalizados.",
     description: "Una solución definida según las necesidades del proyecto.",
     features: ["Desarrollo personalizado", "Funcionalidades avanzadas", "Integraciones", "Diseño exclusivo", "Arquitectura adaptada al proyecto"],

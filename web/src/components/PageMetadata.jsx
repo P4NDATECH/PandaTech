@@ -14,8 +14,10 @@ export default function PageMetadata() {
     set('meta[property="og:title"]', title);
     set('meta[property="og:description"]', description);
     const canonical = document.querySelector('link[rel="canonical"]');
-    const base = import.meta.env.VITE_SITE_URL;
-    if (canonical && base) canonical.href = new URL(path, base).href;
+    if (canonical) {
+      canonical.href = new URL(path, canonical.href).href;
+      set('meta[property="og:url"]', canonical.href);
+    }
   }, [pathname]);
   return null;
 }

@@ -6,7 +6,7 @@ import quote from "../api/quote.js";
 
 test("catalog contains the published prices and currencies use EUR as base", () => {
   assert.deepEqual(plans.map(p => [p.id, p.eur, Boolean(p.from)]), [
-    ["starter", 199, false], ["business", 399, false], ["custom", 699, true]
+    ["starter", 349, false], ["business", 749, false], ["custom", 1490, true]
   ]);
   assert.ok(plans.every(p => p.features.length > 0));
 });

@@ -28,7 +28,7 @@ function recommend(selected) {
     return { solution: "Ecommerce personalizado", plan: "custom", reason: "Quieres vender online y además necesitas lógica, datos, integraciones o procesos propios. Una tienda estándar podría quedarse corta." };
   }
   if (s.has(3)) {
-    return { solution: "Tienda online", plan: "business", reason: "Tu necesidad principal es vender por Internet. La prioridad es una experiencia de compra clara, catálogo, pedidos y una base preparada para crecer." };
+    return { solution: "Tienda online", plan: "custom", reason: "Tu necesidad principal es vender por Internet. La prioridad es una experiencia de compra clara, catálogo, pedidos y una base preparada para crecer." };
   }
   if (has(4, 6, 9) || (s.has(7) && has(6, 8))) {
     return { solution: "Aplicación web / sistema personalizado", plan: "custom", reason: "Hay usuarios, datos o procesos internos implicados. Esto ya se parece más a un sistema que a una web informativa." };

@@ -16,7 +16,8 @@ export function Reveal({ children, className = "", delay = 0 }) {
       if (!entry.isIntersecting) return;
       node.classList.add("reveal-visible");
       observer.disconnect();
-    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.05 });
+    // El margen superior incluye lo que ya quedó atrás: un salto rápido no deja secciones ocultas.
+    }, { rootMargin: "100000px 0px -8% 0px" });
     observer.observe(node);
     return () => observer.disconnect();
   }, [delay]);

@@ -196,6 +196,7 @@ export default function Quote() {
 
   return <PageTransition>
     <section className="quote-configurator">
+      <LazyMotion features={domAnimation}>
       <header className="quote-config-header">
         <button type="button" className="quote-config-brand" onClick={closeConfigurator} aria-label="PandaTech, volver a la página anterior"><PandaMark size={36}/><span>PandaTech</span></button>
         <div className="quote-config-title"><Eyebrow>PROJECT BUILDER</Eyebrow><h1>Configura tu proyecto</h1><p>Unas preguntas para entender qué necesitas.</p></div>
@@ -211,7 +212,6 @@ export default function Quote() {
         {steps.map((item, index) => <span key={item.id} className={index === step ? "current" : index < step ? "complete" : ""} aria-current={index === step ? "step" : undefined}><i>{index < step ? <Check size={12}/> : String(index + 1).padStart(2, "0")}</i><span>{item.label}</span></span>)}
       </div>
 
-      <LazyMotion features={domAnimation}>
       <div className="quote-config-layout">
         <div className="quote-config-main">
             <AnimatePresence mode="wait" initial={false}>

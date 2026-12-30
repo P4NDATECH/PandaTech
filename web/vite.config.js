@@ -8,7 +8,7 @@ const escape = s => s.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replace
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), "");
-  let origin = "";
+  let origin = "https://www.pandatechstudio.com";
   if (env.VITE_SITE_URL) {
     const url = new URL(env.VITE_SITE_URL);
     if (!["https:", "http:"].includes(url.protocol)) throw new Error("VITE_SITE_URL debe ser una URL HTTP(S).");
@@ -33,6 +33,9 @@ export default defineConfig(({ mode }) => {
           await mkdir(dir, { recursive: true });
           await writeFile(resolve(dir, "index.html"), html);
         }
+        // Vercel sirve 404.html en las rutas que no existen; React muestra ahí su propia página.
+        await writeFile(resolve(output, "404.html"), template.replace(/<title>.*?<\/title>/, `<title>${pageTitle("404")}</title>`)
+          .replace('content="index, follow"', 'content="noindex"'));
         await writeFile(resolve(output, "robots.txt"), `User-agent: *\nAllow: /\n${origin ? `Sitemap: ${origin}/sitemap.xml\n` : ""}`);
         if (origin) await writeFile(resolve(output, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${Object.keys(routeMeta).map(p => `<url><loc>${escape(origin + p)}</loc></url>`).join("")}</urlset>`);
       },
