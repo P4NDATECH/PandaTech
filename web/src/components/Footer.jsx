@@ -1,11 +1,12 @@
 import CookiePreferences from "./CookiePreferences";
 import { Link } from "react-router";
+import PandaMark from "./PandaMark";
 
 export default function Footer() {
   return <footer className="footer">
     <div className="footer-main">
       <div>
-        <Link className="footer-brand" to="/"><img src="/logo-96.png" width="36" height="36" alt="" /><span>PandaTech</span></Link>
+        <Link className="footer-brand" to="/"><PandaMark size={64} /><span>PandaTech</span></Link>
         <p>Diseño y desarrollo de sitios web, aplicaciones web y soluciones digitales personalizadas.</p>
       </div>
       <div className="footer-columns">

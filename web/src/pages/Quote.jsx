@@ -7,6 +7,7 @@ import {
 } from "lucide-react";
 import { plans as catalogPlans } from "../data/catalog";
 import PageTransition from "../components/PageTransition";
+import PandaMark from "../components/PandaMark";
 import { Eyebrow } from "../components/ui";
 
 const projectTypes = [
@@ -172,7 +173,7 @@ export default function Quote() {
 
   if (status === "sent") return <PageTransition><section className="quote-configurator quote-success-experience">
     <header className="quote-config-header">
-      <button type="button" className="quote-config-brand" onClick={closeConfigurator} aria-label="PandaTech, volver a la página anterior"><img src="/logo-96.png" width="34" height="34" alt=""/><span>PandaTech</span></button>
+      <button type="button" className="quote-config-brand" onClick={closeConfigurator} aria-label="PandaTech, volver a la página anterior"><PandaMark size={36}/><span>PandaTech</span></button>
       <div className="quote-config-title"><Eyebrow>PROJECT BUILDER</Eyebrow><h1>Solicitud recibida</h1><p>Tu proyecto ya está en manos del equipo PandaTech.</p></div>
       <div className="quote-config-progress" aria-label="Paso 6 de 6"><span className="quote-progress-count">06 <i>/ 06</i></span><div className="quote-progress-track"><span className="quote-progress-fill quote-progress-complete"/></div><span className="quote-progress-label">Completado</span></div>
       <button type="button" className="quote-close" onClick={closeConfigurator} aria-label="Cerrar configurador" title="Cerrar"><X size={21}/></button>
@@ -189,7 +190,7 @@ export default function Quote() {
   return <PageTransition>
     <section className="quote-configurator">
       <header className="quote-config-header">
-        <button type="button" className="quote-config-brand" onClick={closeConfigurator} aria-label="PandaTech, volver a la página anterior"><img src="/logo-96.png" width="34" height="34" alt=""/><span>PandaTech</span></button>
+        <button type="button" className="quote-config-brand" onClick={closeConfigurator} aria-label="PandaTech, volver a la página anterior"><PandaMark size={36}/><span>PandaTech</span></button>
         <div className="quote-config-title"><Eyebrow>PROJECT BUILDER</Eyebrow><h1>Configura tu proyecto</h1><p>Unas preguntas para entender qué necesitas.</p></div>
         <div className="quote-config-progress" aria-label={`Paso ${step + 1} de ${steps.length}`}>
           <span className="quote-progress-count">{String(step + 1).padStart(2, "0")} <i>/ {String(steps.length).padStart(2, "0")}</i></span>

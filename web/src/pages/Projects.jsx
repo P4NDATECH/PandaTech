@@ -17,11 +17,7 @@ function ProjectPreview({ project }) {
   return (
     <div className={`project-browser project-browser-${theme}`}>
       <div className="project-browser-bar"><span/><span/><span/><small>Vista ilustrativa</small></div>
-      <div className="project-browser-content">
-        <div className="project-mini-nav"><b>{label}</b><i>{nav}</i></div>
-        <div className="project-preview-copy"><span>01 / EXPERIENCIA DIGITAL</span><strong>{label}<em>{theme === "education" ? " para simplificar." : " con intención."}</em></strong><p>Diseño limpio, navegación clara y una experiencia pensada para cada pantalla.</p><div className="project-preview-lines"><i/><i/><i/></div></div>
-        <div className="project-preview-orbit"/>
-      </div>
+      <div className="project-browser-content"><strong>{label}</strong><span>{nav}</span></div>
     </div>
   );
 }

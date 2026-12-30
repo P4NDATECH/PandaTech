@@ -23,7 +23,7 @@ export function Reveal({ children, className = "", delay = 0 }) {
   return <div ref={ref} className={`reveal ${className}`}>{children}</div>;
 }
 
-export function Eyebrow({ children }) { return <span className="eyebrow"><i />{children}</span>; }
+export function Eyebrow({ children }) { return <span className="eyebrow">{children}</span>; }
 
 export function SectionHeading({ eyebrow, title, copy, align = "center" }) {
   return <Reveal className={`section-heading ${align}`}><Eyebrow>{eyebrow}</Eyebrow><h2>{title}</h2>{copy && <p>{copy}</p>}</Reveal>;

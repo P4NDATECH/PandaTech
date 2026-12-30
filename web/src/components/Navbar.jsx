@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { NavLink } from "react-router";
 import { Menu, X } from "lucide-react";
+import PandaMark from "./PandaMark";
 
 const links = [
   ["Servicios", "/servicios"],
@@ -23,7 +24,7 @@ export default function Navbar() {
   }, [open]);
   return <header className={`navbar ${scrolled ? "is-scrolled" : ""}`}>
     <nav aria-label="Navegación principal">
-      <NavLink className="brand" to="/" onClick={() => setOpen(false)}><img src="/logo-96.png" width="36" height="36" alt="" /><span>PandaTech</span></NavLink>
+      <NavLink className="brand" to="/" onClick={() => setOpen(false)}><PandaMark size={38} /><span>PandaTech</span></NavLink>
       <div id="primary-links" className={`nav-links ${open ? "open" : ""}`}>
         {links.map(([name, path]) => <NavLink key={path} to={path} onClick={() => setOpen(false)}>{name}</NavLink>)}
         <NavLink className="nav-quote" to="/cotizar" onClick={() => setOpen(false)}>Solicitar presupuesto</NavLink>

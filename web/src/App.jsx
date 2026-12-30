@@ -1,8 +1,6 @@
-import PointerSpotlight from "./components/PointerSpotlight";
 import PageMetadata from "./components/PageMetadata";
 import { BrowserRouter, Routes, Route, useLocation, useNavigationType } from "react-router";
 import { lazy, Suspense, useEffect, useRef } from "react";
-import Background from "./components/Background";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import Home from "./pages/Home";
@@ -82,8 +80,6 @@ function AppContent() {
   return <>
     <ScrollToTop />
     <PageMetadata />
-    <PointerSpotlight />
-    <Background />
     <a className="skip-link" href="#main-content">Saltar al contenido</a>
     {!isQuoteExperience && <Navbar />}
     <main className={isQuoteExperience ? "page page-quote" : "page"} id="main-content">
