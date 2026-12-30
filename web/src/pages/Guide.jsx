@@ -50,7 +50,7 @@ function recommend(selected) {
 
 const planPriceLabel = id => {
   const plan = catalogPlans.find(item => item.id === id);
-  return plan ? `${plan.name} · ${plan.from ? "desde " : ""}${plan.eur.toLocaleString("es-ES")} €` : "A medida";
+  return plan ? `${plan.name} · ${plan.from ? "desde " : ""}${plan.eur.toLocaleString("es-ES")} € (IVA no incluido)` : "A medida";
 };
 
 export default function Guide() {

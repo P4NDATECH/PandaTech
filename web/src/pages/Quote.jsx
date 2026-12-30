@@ -75,7 +75,7 @@ function SummaryContent({ data, selectedPlan, step }) {
     <div className="quote-summary-price">
       <span>Referencia de precio</span>
       <strong>{estimate(selectedPlan)}</strong>
-      <small>{selectedPlan?.plan ? "Orientativo · alcance por confirmar" : "Se definirá según los requisitos"}</small>
+      <small>{selectedPlan?.plan ? "IVA no incluido · Orientativo, alcance por confirmar" : "Se definirá según los requisitos"}</small>
     </div>
     {data.budget && <div className="quote-summary-budget"><span>Presupuesto indicado</span><strong>{data.budget}</strong></div>}
     <div className="quote-summary-note"><LockKeyhole size={15}/><span>La propuesta final se confirma contigo antes de iniciar el proyecto.</span></div>
@@ -234,7 +234,7 @@ export default function Quote() {
                     return <m.button key={item.value} type="button" className={`quote-plan ${data.plan === item.value ? "selected" : ""}`} aria-pressed={data.plan === item.value} onClick={() => update("plan", item.value)} whileHover={reduceMotion ? undefined : { y: -2 }} whileTap={reduceMotion ? undefined : { scale: .99 }} transition={{ duration: .15 }}>
                       <span className="quote-plan-icon"><Icon size={18}/></span>
                       <span className="quote-plan-copy"><strong>{item.title}</strong><small>{item.plan?.audience || item.copy}</small></span>
-                      <span className="quote-plan-price">{item.plan ? (item.plan.from ? "Desde " : "") + item.plan.eur.toLocaleString("es-ES") + " €" : "Por definir"}</span>
+                      <span className="quote-plan-price">{item.plan ? (item.plan.from ? "Desde " : "") + item.plan.eur.toLocaleString("es-ES") + " €" : "Por definir"}{item.plan && <small>IVA no incluido</small>}</span>
                       <span className="quote-plan-check">{data.plan === item.value && <CheckCircle2 size={19}/>}</span>
                     </m.button>;
                   })}</div>

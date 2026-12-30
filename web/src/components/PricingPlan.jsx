@@ -41,6 +41,7 @@ export default function PricingPlan({ plan, featured = false }) {
             </AnimatePresence></LazyMotion>
           </span>
         </strong>
+        <small className="price-tax">IVA no incluido</small>
       </div>
     </div>
     <ul className="plan-features">{plan.features.map(item => <li key={item}><Check size={16} aria-hidden="true"/>{item}</li>)}</ul>

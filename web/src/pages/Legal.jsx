@@ -32,7 +32,7 @@ const sections = [
     id: "condiciones",
     title: "Condiciones de servicio",
     body: [
-      "Los servicios se presupuestan según el alcance acordado con cada cliente. Los precios publicados son puntos de partida y no constituyen una aceptación automática de un encargo.",
+      "Los servicios se presupuestan según el alcance acordado con cada cliente. Los precios publicados no incluyen IVA, son puntos de partida y no constituyen una aceptación automática de un encargo.",
       "Antes de comenzar un proyecto se definirán por escrito el alcance, entregables, calendario estimado, precio, forma de pago, responsabilidades sobre contenidos y cualquier servicio de terceros necesario.",
       "Los cambios de alcance solicitados después de la aprobación del proyecto podrán requerir una revisión de calendario y presupuesto."
     ]

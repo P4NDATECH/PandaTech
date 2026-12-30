@@ -6,7 +6,7 @@ import { Eyebrow, Reveal, SectionHeading } from "../components/ui";
 const priceText = plans.map(plan => `${plan.name} ${plan.from ? "parte desde " : "cuesta "}${plan.eur.toLocaleString("es-ES")} €`).join(", ").replace(/, ([^,]*)$/, " y $1");
 const faqs = [
   ["¿Qué diferencia hay entre una página web y una aplicación web?", "Una página web presenta información y facilita acciones como contactar, consultar servicios o navegar por contenidos. Una aplicación web permite además que los usuarios trabajen con cuentas, datos, procesos y funcionalidades desde el navegador."],
-  ["¿Cuál es el precio de una web?", `${priceText}. El presupuesto final depende del alcance, contenido, funcionalidades e integraciones.`],
+  ["¿Cuál es el precio de una web?", `${priceText}. Son precios sin IVA. El presupuesto final depende del alcance, contenido, funcionalidades e integraciones.`],
   ["¿Los precios incluyen dominio y alojamiento?", "Los costes de dominio, alojamiento y servicios de terceros se revisan según el proyecto y se especifican en la propuesta antes de comenzar."],
   ["¿Tengo que saber programación para trabajar con PandaTech?", "No. El objetivo de la fase inicial es precisamente convertir tus objetivos y necesidades en una definición técnica que puedas entender y aprobar."],
   ["¿Puedo solicitar solo una parte del proyecto?", "Sí. Podemos estudiar proyectos de diseño, desarrollo, integración o evolución siempre que el alcance sea claro y técnicamente viable."],
