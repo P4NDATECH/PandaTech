@@ -22,6 +22,21 @@ export const plans = [
   },
 ];
 
+const everyPlan = ["starter", "business", "custom"];
+export const comparison = [
+  { id: "design", label: "Diseño personalizado", copy: "Con tus colores y tu marca", plans: everyPlan },
+  { id: "mobile", label: "Adaptada a móvil", copy: "Se ve bien en cualquier pantalla", plans: everyPlan },
+  { id: "form", label: "Formulario de contacto", copy: "Recibe consultas en tu correo", plans: everyPlan },
+  { id: "seo", label: "SEO básico", copy: "Preparada para aparecer en Google", plans: everyPlan },
+  { id: "pages", label: "Varias páginas", copy: "Inicio, servicios, empresa y más", plans: ["business", "custom"] },
+  { id: "motion", label: "Animaciones e interacciones", copy: "Una web con más vida", plans: ["business", "custom"] },
+  { id: "exclusive", label: "Diseño exclusivo", copy: "Creado desde cero para ti", plans: ["custom"] },
+  { id: "integrations", label: "Integraciones", copy: "Conecta tus herramientas", plans: ["custom"] },
+  { id: "advanced", label: "Funcionalidades avanzadas", copy: "Usuarios, datos y paneles", plans: ["custom"] },
+  { id: "shop", label: "Tienda online", copy: "Catálogo y pedidos", plans: ["custom"] },
+  { id: "architecture", label: "Arquitectura a medida", copy: "Lista para crecer contigo", plans: ["custom"] },
+];
+
 export const projects = [
   {
     id: "trimater",

@@ -1,5 +1,6 @@
 import CookiePreferences from "./CookiePreferences";
 import { Link } from "react-router";
+import MotionToggle from "./MotionToggle";
 import PandaMark from "./PandaMark";
 
 export default function Footer() {
@@ -16,6 +17,6 @@ export default function Footer() {
       </div>
     </div>
     <div className="footer-bottom"><span>© 2026 PandaTech. Todos los derechos reservados.</span><Link to="/legal">Aviso legal · Privacidad · Cookies · Condiciones</Link></div>
-    <CookiePreferences />
+    <div className="footer-settings"><CookiePreferences /><MotionToggle /></div>
   </footer>;
 }

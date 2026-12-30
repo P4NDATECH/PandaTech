@@ -7,11 +7,6 @@ export function Reveal({ children, className = "", delay = 0 }) {
     const node = ref.current;
     if (!node) return;
     node.style.setProperty("--reveal-delay", `${delay}s`);
-    const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) {
-      node.classList.add("reveal-visible");
-      return;
-    }
     const observer = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) return;
       node.classList.add("reveal-visible");

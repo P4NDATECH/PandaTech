@@ -1,11 +1,11 @@
 import { useEffect, useRef } from "react";
 import PandaMark from "./PandaMark";
 
-// La cabeza y los ojos siguen el puntero con suavidad. Sin ratón o con movimiento reducido queda quieto.
+// La cabeza y los ojos siguen el puntero con suavidad. Sin ratón mira a los lados por su cuenta (theme.css).
 export default function HeroPanda() {
   const ref = useRef(null);
   useEffect(() => {
-    const media = window.matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
+    const media = window.matchMedia("(hover: hover) and (pointer: fine)");
     const node = ref.current;
     const target = { x: 0, y: 0 };
     const current = { x: 0, y: 0 };

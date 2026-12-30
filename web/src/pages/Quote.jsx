@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
-import { AnimatePresence, LazyMotion, domAnimation, m, useReducedMotion } from "framer-motion";
+import { useSoftMotion } from "../motion";
+import FeatureIcon from "../components/FeatureIcon";
+import { AnimatePresence, LazyMotion, domAnimation, m } from "framer-motion";
 import { Link, useLocation, useNavigate, useSearchParams } from "react-router";
 import {
   ArrowLeft, ArrowRight, BriefcaseBusiness, Check, CheckCircle2, ChevronDown, ChevronRight, X,
@@ -70,7 +72,7 @@ function SummaryContent({ data, selectedPlan, step }) {
     </dl>
     <section className="quote-summary-features" aria-label="Funcionalidades de referencia">
       <div className="quote-summary-section-label">Incluido como referencia</div>
-      {features.length ? <ul>{features.map(feature => <li key={feature}><Check size={14}/>{feature}</li>)}</ul> : <p>Selecciona un alcance para ver una referencia.</p>}
+      {features.length ? <ul>{features.map(feature => <li key={feature}><FeatureIcon name={feature} size={18}/>{feature}</li>)}</ul> : <p>Selecciona un alcance para ver una referencia.</p>}
     </section>
     <div className="quote-summary-price">
       <span>Referencia de precio</span>
@@ -108,7 +110,7 @@ export default function Quote() {
   const [website, setWebsite] = useState("");
   const [humanToken, setHumanToken] = useState("");
   const [humanAttempt, setHumanAttempt] = useState(0);
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = useSoftMotion();
   const [data, setData] = useState({
     projectType: "", goal: "", plan: validPlan, budget: "", timeline: "",
     name: "", email: "", company: "", message: "", consent: false,

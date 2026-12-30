@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { plans } from "../src/data/catalog.js";
+import { comparison, plans } from "../src/data/catalog.js";
 import { routeMeta, pageTitle } from "../src/data/routeMeta.js";
 import quote from "../api/quote.js";
 
@@ -9,6 +9,11 @@ test("catalog contains the published prices and currencies use EUR as base", () 
     ["starter", 349, false], ["business", 749, false], ["custom", 1490, true]
   ]);
   assert.ok(plans.every(p => p.features.length > 0));
+});
+test("plan comparison only references existing plans and higher plans keep every benefit", () => {
+  const order = plans.map(plan => plan.id);
+  for (const row of comparison) assert.deepEqual(row.plans, order.slice(order.length - row.plans.length), row.id);
+  assert.equal(new Set(comparison.map(row => row.id)).size, comparison.length);
 });
 test("all public routes have unique titles and descriptions", () => {
   const titles = Object.keys(routeMeta).map(pageTitle);

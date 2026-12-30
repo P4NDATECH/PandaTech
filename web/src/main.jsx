@@ -5,6 +5,9 @@ import '@fontsource-variable/instrument-sans'
 import './styles/theme.css'
 
 import App from './App.jsx'
+import { startMotion } from './motion'
+
+startMotion()
 
 
 createRoot(document.getElementById('root')).render(
