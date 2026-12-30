@@ -2,11 +2,11 @@ export const routeMeta = {
   "/": ["PandaTech Studio — Diseño y desarrollo digital", "Diseño y desarrollo de sitios web, aplicaciones y soluciones digitales personalizadas."],
   "/servicios": ["Servicios y precios", "Consulta los servicios de desarrollo web y compara los planes Starter, Business y Premium."],
   "/guia": ["Guía de soluciones", "Explora tus necesidades y recibe una recomendación de solución digital."],
-  "/proyectos": ["Proyectos", "Conoce los proyectos y escenarios conceptuales del estudio PandaTech."],
+  "/referencias": ["Referencias", "Proyectos reales de PandaTech: la web de TRIMATER, la asistencia con QR de AulaControl y nuestra propia plataforma."],
   "/faq": ["Preguntas frecuentes", "Resuelve dudas sobre servicios, precios y contratación de proyectos digitales."],
   "/cotizar": ["Solicitar presupuesto", "Describe tu proyecto y solicita un presupuesto a PandaTech."],
-  "/recursos": ["Recursos", "Guías y recursos sobre diseño, desarrollo web y presupuestos."],
-  "/empresa": ["Sobre PandaTech", "Conoce el estudio PandaTech y su enfoque de trabajo."],
+  "/recursos": ["Recursos", "Guías breves y una lista interactiva para preparar tu proyecto web."],
+  "/empresa": ["Sobre PandaTech", "Quiénes somos, cómo trabajamos paso a paso y a qué nos comprometemos con cada proyecto."],
   "/legal": ["Información legal", "Información sobre privacidad, cookies y condiciones de servicio de PandaTech."],
 };
 export function pageTitle(path) {

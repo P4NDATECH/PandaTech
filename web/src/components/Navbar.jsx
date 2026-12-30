@@ -5,7 +5,7 @@ import PandaMark from "./PandaMark";
 
 const links = [
   ["Servicios", "/servicios"],
-  ["Proyectos", "/proyectos"],
+  ["Referencias", "/referencias"],
   ["Guía", "/guia"],
   ["Recursos", "/recursos"],
   ["FAQ", "/faq"],

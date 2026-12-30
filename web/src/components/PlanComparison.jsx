@@ -1,16 +1,17 @@
 import { Check, X } from "lucide-react";
 import { comparison, plans } from "../data/catalog";
+import { priceText } from "../data/price";
 import FeatureIcon from "./FeatureIcon";
 import { Reveal } from "./ui";
 
 // Los roles explícitos conservan la semántica de tabla cuando el CSS la reordena en móvil.
-export default function PlanComparison() {
+export default function PlanComparison({ currency }) {
   return <Reveal className="plan-comparison">
     <h3 id="comparativa">Qué incluye cada plan</h3>
     <table role="table" aria-labelledby="comparativa">
       <thead role="rowgroup"><tr role="row">
         <th role="columnheader" scope="col">Beneficio</th>
-        {plans.map(plan => <th role="columnheader" scope="col" key={plan.id}>{plan.name}<small>{plan.from && "Desde "}{plan.eur.toLocaleString("es-ES")}&nbsp;€</small></th>)}
+        {plans.map(plan => <th role="columnheader" scope="col" key={plan.id}>{plan.name}<small>{plan.from && "Desde "}{priceText(plan, currency)}</small></th>)}
       </tr></thead>
       <tbody role="rowgroup">{comparison.map((row, index) => <tr role="row" key={row.id} style={{ "--row": index }}>
         <th role="rowheader" scope="row"><FeatureIcon name={row.id} size={26}/><span>{row.label}<small>{row.copy}</small></span></th>

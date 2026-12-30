@@ -1,25 +1,33 @@
-import { plans } from "../data/catalog";
-import { ChevronDown } from "lucide-react";
+import { useState } from "react";
+import { ArrowRight, Euro, LayoutTemplate, Plus, Route, Search, Wrench } from "lucide-react";
+import { Link } from "react-router";
+import { faqGroups, searchFaqs } from "../data/faqs";
 import PageTransition from "../components/PageTransition";
-import { Eyebrow, Reveal, SectionHeading } from "../components/ui";
+import { Eyebrow, Reveal } from "../components/ui";
 
-const priceText = plans.map(plan => `${plan.name} ${plan.from ? "parte desde " : "cuesta "}${plan.eur.toLocaleString("es-ES")} €`).join(", ").replace(/, ([^,]*)$/, " y $1");
-const faqs = [
-  ["¿Qué diferencia hay entre una página web y una aplicación web?", "Una página web presenta información y facilita acciones como contactar, consultar servicios o navegar por contenidos. Una aplicación web permite además que los usuarios trabajen con cuentas, datos, procesos y funcionalidades desde el navegador."],
-  ["¿Cuál es el precio de una web?", `${priceText}. Son precios sin IVA. El presupuesto final depende del alcance, contenido, funcionalidades e integraciones.`],
-  ["¿Los precios incluyen dominio y alojamiento?", "Los costes de dominio, alojamiento y servicios de terceros se revisan según el proyecto y se especifican en la propuesta antes de comenzar."],
-  ["¿Tengo que saber programación para trabajar con PandaTech?", "No. El objetivo de la fase inicial es precisamente convertir tus objetivos y necesidades en una definición técnica que puedas entender y aprobar."],
-  ["¿Puedo solicitar solo una parte del proyecto?", "Sí. Podemos estudiar proyectos de diseño, desarrollo, integración o evolución siempre que el alcance sea claro y técnicamente viable."],
-  ["¿Cuánto tarda un proyecto?", "El plazo depende del alcance. Una web corporativa puede resolverse en unas semanas, mientras que una aplicación o sistema personalizado requiere planificación, desarrollo y pruebas adicionales. El calendario estimado se acuerda antes de comenzar."],
-  ["¿Qué ocurre después de solicitar presupuesto?", "Revisamos la información, identificamos las cuestiones que necesitemos aclarar y, cuando el alcance sea suficiente, preparamos una propuesta con solución, alcance, calendario estimado y presupuesto."],
-  ["¿Puedo contratar mantenimiento después del lanzamiento?", "Sí. Podemos plantear mantenimiento, correcciones y evolución continua como un servicio independiente, según las necesidades del proyecto."],
-  ["¿Trabajáis con clientes fuera de España?", "Sí. El trabajo puede gestionarse de forma remota y la propuesta se adapta a la ubicación y necesidades del cliente."],
-  ["¿Qué información necesitáis para empezar?", "Es suficiente con explicar qué quieres conseguir, para quién es el proyecto y qué funcionalidades consideras importantes. Si todavía no tienes una definición técnica, la Guía de soluciones puede ayudarte."],
-];
+const icons = { precios: Euro, proceso: Route, soluciones: LayoutTemplate, despues: Wrench };
 
 export default function FAQ() {
+  const [query, setQuery] = useState("");
+  const groups = searchFaqs(query);
+  const count = groups.reduce((total, group) => total + group.items.length, 0);
   return <PageTransition>
-    <section className="page-hero compact"><Reveal><Eyebrow>Preguntas frecuentes</Eyebrow><h1>Respuestas claras antes de <em>empezar.</em></h1><p>Una referencia rápida para entender nuestros servicios, precios, proceso y alcance.</p></Reveal></section>
-    <section className="faq-page"><SectionHeading eyebrow="FAQ" title="Lo que nuestros clientes suelen preguntar."/><div className="faq-list">{faqs.map(([question, answer], i) => <Reveal key={question} delay={i * .025}><details><summary>{question}<ChevronDown size={18}/></summary><p>{answer}</p></details></Reveal>)}</div></section>
+    <section className="page-hero compact"><Reveal><Eyebrow>Preguntas frecuentes</Eyebrow><h1>¿Tienes una duda? <em>Resuélvela aquí.</em></h1>
+      <label className="faq-search"><Search size={20} aria-hidden="true"/><input type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Busca por ejemplo: precio, plazo…" aria-label="Buscar en las preguntas"/></label>
+      <p className="faq-count" role="status">{query.trim() && (count ? `${count} ${count === 1 ? "respuesta encontrada" : "respuestas encontradas"}` : "No hemos encontrado esa duda. Prueba con otra palabra o escríbenos.")}</p>
+    </Reveal></section>
+
+    <section className="faq-page">
+      {!query.trim() && <nav className="faq-topics" aria-label="Temas">{faqGroups.map(group => { const Icon = icons[group.id]; return <Link key={group.id} to={`#${group.id}`}><Icon size={26} aria-hidden="true"/><b>{group.title}</b><span>{group.copy}</span></Link>; })}</nav>}
+      {groups.map(group => { const Icon = icons[group.id]; return <section className="faq-group" id={group.id} key={group.id}>
+        <h2><Icon size={26} aria-hidden="true"/>{group.title}</h2>
+        <div className="faq-list">{group.items.map(item => <details key={item.q}>
+          <summary><span><b>{item.q}</b><small>{item.short}</small></span><Plus size={22} aria-hidden="true"/></summary>
+          <div className="faq-answer"><p>{item.more}</p>{item.link && <Link className="text-link" to={item.link[0]}>{item.link[1]} <ArrowRight size={16} aria-hidden="true"/></Link>}</div>
+        </details>)}</div>
+      </section>; })}
+    </section>
+
+    <section className="final-cta"><Reveal><Eyebrow>¿No está tu pregunta?</Eyebrow><h2>Cuéntanos tu caso y <em>te orientamos.</em></h2><p>Escríbenos con tus palabras. No necesitas saber qué tipo de web quieres.</p><Link to="/cotizar" className="action">Contar mi caso <ArrowRight size={18} aria-hidden="true"/></Link></Reveal></section>
   </PageTransition>;
 }

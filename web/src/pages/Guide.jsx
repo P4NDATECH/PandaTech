@@ -1,3 +1,4 @@
+import { priceText } from "../data/price";
 import { plans as catalogPlans } from "../data/catalog";
 import { useMemo, useState } from "react";
 import { ArrowRight, Check, ChevronRight, CircleHelp, Code2, Database, Globe2, Layers3, ShoppingCart, Workflow, Users, CalendarDays, PlugZap } from "lucide-react";
@@ -50,7 +51,7 @@ function recommend(selected) {
 
 const planPriceLabel = id => {
   const plan = catalogPlans.find(item => item.id === id);
-  return plan ? `${plan.name} · ${plan.from ? "desde " : ""}${plan.eur.toLocaleString("es-ES")} € (IVA no incluido)` : "A medida";
+  return plan ? `${plan.name} · ${plan.from ? "desde " : ""}${priceText(plan)} (IVA no incluido)` : "A medida";
 };
 
 export default function Guide() {

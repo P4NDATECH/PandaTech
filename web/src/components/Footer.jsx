@@ -12,7 +12,7 @@ export default function Footer() {
       </div>
       <div className="footer-columns">
         <div><b>Servicios</b><Link to="/servicios">Desarrollo web</Link><Link to="/servicios">Aplicaciones web</Link><Link to="/servicios">Soluciones personalizadas</Link></div>
-        <div><b>Empresa</b><Link to="/proyectos">Proyectos</Link><Link to="/empresa">Sobre PandaTech</Link><Link to="/faq">Preguntas frecuentes</Link></div>
+        <div><b>Empresa</b><Link to="/referencias">Referencias</Link><Link to="/empresa">Sobre PandaTech</Link><Link to="/faq">Preguntas frecuentes</Link></div>
         <div><b>Contacto</b><Link to="/cotizar">Solicitar presupuesto</Link><Link to="/guia">Guía de soluciones</Link><Link to="/legal">Información legal</Link></div>
       </div>
     </div>

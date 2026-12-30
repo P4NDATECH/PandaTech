@@ -40,8 +40,8 @@
       "destination": "/guia/index.html"
     },
     {
-      "source": "/proyectos",
-      "destination": "/proyectos/index.html"
+      "source": "/referencias",
+      "destination": "/referencias/index.html"
     },
     {
       "source": "/faq",
@@ -65,5 +65,12 @@
     }
   ],
   "buildCommand": "npm run build",
-  "outputDirectory": "web/dist"
+  "outputDirectory": "web/dist",
+  "redirects": [
+    {
+      "source": "/proyectos",
+      "destination": "/referencias",
+      "permanent": true
+    }
+  ]
 }

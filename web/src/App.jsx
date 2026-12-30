@@ -1,5 +1,5 @@
 import PageMetadata from "./components/PageMetadata";
-import { BrowserRouter, Routes, Route, useLocation, useNavigationType } from "react-router";
+import { BrowserRouter, Navigate, Routes, Route, useLocation, useNavigationType } from "react-router";
 import { lazy, Suspense, useEffect, useRef } from "react";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
@@ -10,7 +10,7 @@ const News = lazy(() => import("./pages/News"));
 const Company = lazy(() => import("./pages/Company"));
 const Legal = lazy(() => import("./pages/Legal"));
 const Guide = lazy(() => import("./pages/Guide"));
-const Projects = lazy(() => import("./pages/Projects"));
+const References = lazy(() => import("./pages/References"));
 const FAQ = lazy(() => import("./pages/FAQ"));
 
 function ScrollToTop() {
@@ -88,7 +88,8 @@ function AppContent() {
         <Route path="/" element={<Home />} />
         <Route path="/servicios" element={<Services />} />
         <Route path="/guia" element={<Guide />} />
-        <Route path="/proyectos" element={<Projects />} />
+        <Route path="/referencias" element={<References />} />
+        <Route path="/proyectos" element={<Navigate to="/referencias" replace />} />
         <Route path="/faq" element={<FAQ />} />
         <Route path="/cotizar" element={<Quote />} />
         <Route path="/recursos" element={<News />} />

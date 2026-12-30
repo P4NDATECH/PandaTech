@@ -1,34 +1,59 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import PandaMark from "./PandaMark";
 
-// La cabeza y los ojos siguen el puntero con suavidad. Sin ratón mira a los lados por su cuenta (theme.css).
+const clamp = value => Math.max(-1, Math.min(1, value));
+
+// La mirada sigue el ratón o el dedo y, si nadie se mueve, pasea sola. Se calcula aquí, sin consultar
+// el tipo de puntero ni los ajustes del sistema, para que funcione en cualquier navegador.
+// Con animaciones reducidas (theme.css) se mueven los ojos y la nariz, pero no la cabeza.
 export default function HeroPanda() {
   const ref = useRef(null);
+  const [wink, setWink] = useState(0);
   useEffect(() => {
-    const media = window.matchMedia("(hover: hover) and (pointer: fine)");
     const node = ref.current;
     const target = { x: 0, y: 0 };
     const current = { x: 0, y: 0 };
     let frame = 0;
-    const tick = () => {
-      current.x += (target.x - current.x) * .09;
-      current.y += (target.y - current.y) * .09;
+    let last = 0;
+    let nextGlance = performance.now() + 2600;
+    const tick = now => {
+      const ease = 1 - Math.exp(-Math.min(now - last, 60) / 170);
+      last = now;
+      if (now > nextGlance) {
+        const rest = Math.random() < .35;
+        target.x = rest ? 0 : (Math.random() < .5 ? -1 : 1) * (.45 + Math.random() * .45);
+        target.y = rest ? 0 : Math.random() * .9 - .4;
+        nextGlance = now + 1500 + Math.random() * 1700;
+      }
+      current.x += (target.x - current.x) * ease;
+      current.y += (target.y - current.y) * ease;
       node.style.setProperty("--look-x", current.x.toFixed(3));
       node.style.setProperty("--look-y", current.y.toFixed(3));
-      const moving = Math.abs(target.x - current.x) + Math.abs(target.y - current.y) > .002;
-      frame = moving ? requestAnimationFrame(tick) : 0;
+      frame = requestAnimationFrame(tick);
     };
     const move = event => {
-      if (!media.matches) return;
       const box = node.getBoundingClientRect();
-      if (box.bottom < 0) return;
-      const clamp = value => Math.max(-1, Math.min(1, value));
       target.x = clamp((event.clientX - box.left - box.width / 2) / (window.innerWidth / 2));
       target.y = clamp((event.clientY - box.top - box.height / 2) / (window.innerHeight / 2));
-      if (!frame) frame = requestAnimationFrame(tick);
+      nextGlance = performance.now() + 2600;
     };
+    // Fuera de la pantalla no gasta batería.
+    const observer = new IntersectionObserver(([entry]) => {
+      cancelAnimationFrame(frame);
+      node.classList.toggle("is-paused", !entry.isIntersecting);
+      if (entry.isIntersecting) { last = performance.now(); frame = requestAnimationFrame(tick); }
+    });
+    observer.observe(node);
     window.addEventListener("pointermove", move, { passive: true });
-    return () => { window.removeEventListener("pointermove", move); cancelAnimationFrame(frame); };
+    window.addEventListener("pointerdown", move, { passive: true });
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("pointerdown", move);
+    };
   }, []);
-  return <div className="hero-panda" ref={ref}><PandaMark size={520}/></div>;
+  return <div className="hero-panda" ref={ref} onClick={() => setWink(count => count + 1)}>
+    <div className={`panda-breathe ${wink ? `wink-${wink % 2}` : ""}`}><PandaMark size={460}/></div>
+  </div>;
 }

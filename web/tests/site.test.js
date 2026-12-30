@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { comparison, plans } from "../src/data/catalog.js";
 import { routeMeta, pageTitle } from "../src/data/routeMeta.js";
+import { faqGroups, searchFaqs } from "../src/data/faqs.js";
 import quote from "../api/quote.js";
 
 test("catalog contains the published prices and currencies use EUR as base", () => {
@@ -34,4 +35,11 @@ test("quote endpoint rejects invalid requests before contacting email service", 
   assert.equal((await request("POST", { ...valid, consent: false })).status, 400);
   assert.equal((await request("POST", { ...valid, message: "a".repeat(6001) })).status, 400);
   assert.equal((await request("POST", { website: "bot" })).status, 200);
+});
+
+test("faq search ignores accents and case, and links point to public routes", () => {
+  assert.ok(searchFaqs("cuanto CUESTA").some(group => group.items.some(item => item.q === "¿Cuánto cuesta una web?")));
+  assert.equal(searchFaqs("zzzz").length, 0);
+  assert.equal(searchFaqs("").length, faqGroups.length);
+  for (const item of faqGroups.flatMap(group => group.items)) if (item.link) assert.ok(item.link[0].split("#")[0] in routeMeta, item.link[0]);
 });

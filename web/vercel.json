@@ -40,8 +40,8 @@
       "destination": "/guia/index.html"
     },
     {
-      "source": "/proyectos",
-      "destination": "/proyectos/index.html"
+      "source": "/referencias",
+      "destination": "/referencias/index.html"
     },
     {
       "source": "/faq",
@@ -62,6 +62,13 @@
     {
       "source": "/legal",
       "destination": "/legal/index.html"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/proyectos",
+      "destination": "/referencias",
+      "permanent": true
     }
   ]
 }

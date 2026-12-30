@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { priceText } from "../data/price";
 import { useSoftMotion } from "../motion";
 import FeatureIcon from "../components/FeatureIcon";
 import { AnimatePresence, LazyMotion, domAnimation, m } from "framer-motion";
@@ -52,7 +53,7 @@ const steps = [
 function estimate(plan) {
   if (!plan) return "Pendiente";
   if (plan.value === "orientation") return "A definir contigo";
-  const amount = plan.plan.eur.toLocaleString("es-ES") + " €";
+  const amount = priceText(plan.plan);
   return plan.plan.from ? "Desde " + amount : amount;
 }
 
@@ -236,7 +237,7 @@ export default function Quote() {
                     return <m.button key={item.value} type="button" className={`quote-plan ${data.plan === item.value ? "selected" : ""}`} aria-pressed={data.plan === item.value} onClick={() => update("plan", item.value)} whileHover={reduceMotion ? undefined : { y: -2 }} whileTap={reduceMotion ? undefined : { scale: .99 }} transition={{ duration: .15 }}>
                       <span className="quote-plan-icon"><Icon size={18}/></span>
                       <span className="quote-plan-copy"><strong>{item.title}</strong><small>{item.plan?.audience || item.copy}</small></span>
-                      <span className="quote-plan-price">{item.plan ? (item.plan.from ? "Desde " : "") + item.plan.eur.toLocaleString("es-ES") + " €" : "Por definir"}{item.plan && <small>IVA no incluido</small>}</span>
+                      <span className="quote-plan-price">{item.plan ? (item.plan.from ? "Desde " : "") + priceText(item.plan) : "Por definir"}{item.plan && <small>IVA no incluido</small>}</span>
                       <span className="quote-plan-check">{data.plan === item.value && <CheckCircle2 size={19}/>}</span>
                     </m.button>;
                   })}</div>
