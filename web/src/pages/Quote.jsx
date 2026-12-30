@@ -7,8 +7,11 @@ import {
 } from "lucide-react";
 import { plans as catalogPlans } from "../data/catalog";
 import PageTransition from "../components/PageTransition";
+import Turnstile from "../components/Turnstile";
 import PandaMark from "../components/PandaMark";
 import { Eyebrow } from "../components/ui";
+
+const turnstileSiteKey = import.meta.env.VITE_TURNSTILE_SITE_KEY;
 
 const projectTypes = [
   { value: "Web corporativa", title: "Web corporativa", copy: "Una presencia profesional para tu negocio.", icon: BriefcaseBusiness },
@@ -102,6 +105,9 @@ export default function Quote() {
   const [step, setStep] = useState(0);
   const [status, setStatus] = useState("idle");
   const [error, setError] = useState("");
+  const [website, setWebsite] = useState("");
+  const [humanToken, setHumanToken] = useState("");
+  const [humanAttempt, setHumanAttempt] = useState(0);
   const reduceMotion = useReducedMotion();
   const [data, setData] = useState({
     projectType: "", goal: "", plan: validPlan, budget: "", timeline: "",
@@ -127,8 +133,8 @@ export default function Quote() {
     if (current.id === "plan") return Boolean(data.plan || data.budget.trim());
     if (current.id === "timeline") return Boolean(data.timeline);
     if (current.id === "contact") return Boolean(data.name.trim() && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email.trim()));
-    return Boolean(data.message.trim() && data.consent);
-  }, [current.id, data]);
+    return Boolean(data.message.trim() && data.consent && (!turnstileSiteKey || humanToken));
+  }, [current.id, data, humanToken]);
 
   useEffect(() => {
     if (!step) return;
@@ -156,7 +162,7 @@ export default function Quote() {
       projectType: data.projectType, plan: data.plan === "orientation" ? "" : data.plan,
       budget: data.budget.trim(), timeline: data.timeline,
       message: ["Objetivo principal: " + data.goal, "", "Descripción del proyecto:", data.message.trim()].join("\n"),
-      website: "", consent: data.consent,
+      website, consent: data.consent, turnstileToken: humanToken,
     };
     try {
       const response = await fetch("/api/quote", {
@@ -167,6 +173,7 @@ export default function Quote() {
       setStatus("sent");
     } catch (requestError) {
       setStatus("error");
+      setHumanAttempt(previous => previous + 1); // Cada token de Turnstile sirve una sola vez.
       setError(requestError.message || "No ha sido posible enviar la solicitud.");
     }
   }
@@ -253,6 +260,8 @@ export default function Quote() {
                   <p className="quote-step-copy">Cuéntanos cualquier requisito que pueda ayudarnos a preparar la propuesta.</p>
                   <label className="quote-message-field"><span>Información adicional <b>*</b></span><textarea required value={data.message} onChange={event => update("message", event.target.value)} maxLength={6000} placeholder="Describe las funciones, contenidos o integraciones que consideras importantes..."/><small>{data.message.length} / 6000</small></label>
                   <label className="privacy-check"><input type="checkbox" checked={data.consent} onChange={event => update("consent", event.target.checked)}/><span>He leído la <Link to="/legal#privacidad" target="_blank" rel="noopener">información de privacidad</Link> y acepto el uso de mis datos para gestionar esta solicitud.</span></label>
+                  <div className="quote-trap" aria-hidden="true"><label>No rellenes este campo<input name="website" type="text" tabIndex={-1} autoComplete="off" value={website} onChange={event => setWebsite(event.target.value)}/></label></div>
+                  {turnstileSiteKey && <Turnstile key={humanAttempt} siteKey={turnstileSiteKey} onToken={setHumanToken}/>}
                   {status === "error" && <div className="form-error" role="alert">{error}</div>}
                 </>}
                 <div className="quote-wizard-actions">

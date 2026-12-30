@@ -16,6 +16,7 @@ const sections = [
     body: [
       "Los formularios de PandaTech están destinados exclusivamente a recibir solicitudes de información y presupuestos. Los datos facilitados se utilizarán para responder a la solicitud y, cuando corresponda, preparar una propuesta comercial.",
       "El envío de solicitudes utiliza el proveedor de correo Resend cuando está configurado. El titular deberá confirmar los proveedores, las garantías de transferencia y los plazos de conservación aplicables antes de la publicación comercial.",
+      "Para evitar envíos abusivos, el formulario limita las solicitudes por dirección IP y por correo, que se guardan cifradas de forma irreversible durante un máximo de 24 horas. Cuando está activada, la comprobación antibots la realiza Cloudflare Turnstile, que trata datos técnicos del navegador y la dirección IP.",
       "Puedes solicitar acceso, rectificación, supresión, limitación, oposición o portabilidad cuando proceda. El titular debe publicar un canal de contacto para ejercer estos derechos y explicar cómo tramitar las solicitudes. También podrás acudir a la autoridad de control competente. El canal y los datos del responsable están pendientes de completar antes de la publicación comercial."
     ]
   },

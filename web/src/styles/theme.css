@@ -338,6 +338,8 @@ h1:focus, h2:focus { outline: none; }
 .privacy-check { display: flex; align-items: flex-start; gap: 12px; margin-top: 20px; font-size: 16px; }
 .privacy-check input { flex: none; width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--violet); }
 .privacy-check a { text-decoration: underline; }
+.quote-trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.quote-human { min-height: 65px; margin-top: 20px; }
 .form-error { margin-top: 18px; padding: 14px 16px; border: 2px solid var(--danger); border-radius: var(--radius); color: var(--danger); }
 .quote-wizard-actions { position: sticky; z-index: 2; bottom: 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 24px; padding: 14px 0; border-top: 1px solid var(--line); background: var(--paper); }
 .quote-back { display: inline-flex; align-items: center; gap: 8px; min-height: 50px; padding: 0 12px 0 0; border: 0; background: none; font-weight: 600; }

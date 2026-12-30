@@ -1,3 +1,5 @@
+import { LIMITS, clientIp, mailbox, verifyHuman, withinLimit } from "./_protection.js";
+
 const json = (res, status, body) => {
   res.statusCode = status;
   res.setHeader("Content-Type", "application/json; charset=utf-8");
@@ -18,6 +20,14 @@ export default async function handler(req, res) {
     return json(res, 405, { message: "Método no permitido." });
   }
 
+  // Vercel lanza una excepción al leer req.body si el JSON no es válido.
+  let body;
+  try {
+    body = req.body;
+  } catch {
+    return json(res, 400, { message: "Solicitud no válida." });
+  }
+
   const {
     name,
     email,
@@ -29,7 +39,8 @@ export default async function handler(req, res) {
     message,
     website,
     consent,
-  } = req.body || {};
+    turnstileToken,
+  } = body || {};
 
   // Honeypot anti-spam
   if (website) {
@@ -60,6 +71,30 @@ export default async function handler(req, res) {
     return json(res, 503, {
       message:
         "El servicio de recepción de solicitudes todavía no está configurado.",
+    });
+  }
+
+  const ip = clientIp(req);
+  if (!(await withinLimit("ip", ip))) {
+    res.setHeader("Retry-After", String(LIMITS.ip.seconds));
+    return json(res, 429, {
+      message: "Has enviado varias solicitudes seguidas. Inténtalo de nuevo dentro de una hora.",
+    });
+  }
+
+  const human = await verifyHuman(turnstileToken, ip);
+  if (human !== "ok") {
+    return json(res, human === "rejected" ? 403 : 503, {
+      message: human === "rejected"
+        ? "No hemos podido confirmar que eres una persona. Repite la comprobación y vuelve a enviar."
+        : "La comprobación de seguridad no está disponible ahora mismo. Inténtalo de nuevo en unos minutos.",
+    });
+  }
+
+  if (!(await withinLimit("email", mailbox(email)))) {
+    res.setHeader("Retry-After", String(LIMITS.email.seconds));
+    return json(res, 429, {
+      message: "Ya hemos recibido varias solicitudes con este correo. Te responderemos lo antes posible.",
     });
   }
 
@@ -145,6 +180,12 @@ export default async function handler(req, res) {
       message:
         "No ha sido posible entregar la solicitud. Inténtalo de nuevo más tarde.",
     });
+  }
+
+  // La solicitud ya está entregada: si se agota el tope diario, solo se omite la confirmación.
+  if (!(await withinLimit("confirmations", "global"))) {
+    console.error("Tope diario de confirmaciones alcanzado.");
+    return json(res, 200, { ok: true });
   }
 
   // 2. Confirmación para el cliente

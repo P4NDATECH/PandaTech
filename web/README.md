@@ -30,6 +30,13 @@ Configura estas variables de entorno en Vercel:
 
 `PANDATECH_FROM_EMAIL` debe pertenecer a un dominio autorizado por el proveedor de correo. El mensaje recibido permite responder directamente al correo del cliente mediante `Reply-To`.
 
+## Protección del formulario
+
+`/api/quote` admite 5 envíos por IP cada hora, 3 por buzón de correo cada 24 horas y 40 confirmaciones diarias en total (`api/_protection.js`).
+
+- `UPSTASH_REDIS_REST_URL` y `UPSTASH_REDIS_REST_TOKEN`: contador compartido. Sin ellas, cada instancia de la función cuenta por separado y el límite es solo aproximado.
+- `VITE_TURNSTILE_SITE_KEY` y `TURNSTILE_SECRET_KEY`: control antibots de Cloudflare Turnstile. Configura las dos o ninguna, y vuelve a desplegar después: la primera se incluye al compilar.
+
 ## Seguridad
 
 Antes de cada despliegue se recomienda ejecutar:
